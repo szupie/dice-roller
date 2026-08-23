@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Dice Roller</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@300;600;700&family=Noto+Serif:wght@400;600&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+  </head>
+  <body>
+
+    <div id="total-panel" class="control-panel">
+
+      <div class="readout">
+        <label for="total-value">Total</label>
+        <output id="total-value">0</output>
+      </div>
+
+      <button id="reset-button">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 3 3 8 8 8"/></svg>
+        <span>Reset</span>
+      </button>
+
+    </div>
+
+
+    <div id="dice-tray"></div>
+
+
+    <div id="modifier-panel" class="control-panel">
+
+      <button value="-1" aria-label="Decrease modifier" class="primary">&minus;</button>
+
+      <div class="readout">
+        <label for="mod-value">Mod</label>
+        <output id="mod-value"><span class="sign">+</span><span class="magnitude">0</span></output>
+      </div>
+
+      <button value="1" aria-label="Increase modifier" class="primary">+</button>
+
+    </div>
+
+
+    <div id="roll-panel" class="control-panel">
+      <div id="die-types"><!-- dice injected by JS --></div>
+      <button id="roll-button" class="primary">Roll</button>
+    </div>
+
+
+    <!-- shared SVG defs (gradients reused by every die) -->
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <radialGradient id="die-fill" cx="35%" cy="30%" r="80%">
+          <stop offset="0%" stop-color="var(--die-fill-1)"/>
+          <stop offset="70%" stop-color="var(--die-fill-2)"/>
+          <stop offset="100%" stop-color="var(--die-fill-3)"/>
+        </radialGradient>
+      </defs>
+    </svg>
+
+    <script src="./script.js" type="module"></script>
+  </body>
+</html>
