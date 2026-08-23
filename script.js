@@ -173,11 +173,13 @@ function updateTotalReadout() {
   if (totalValueNode.textContent !== String(sum)) {
     totalValueNode.textContent = sum;
     totalValueNode.classList.add("pulse");
+    Promise.all(
+      totalValueNode.getAnimations().map((animation) => animation.finished),
+    ).then(()=>{
+      totalValueNode.classList.remove("pulse");
+    });
   }
 }
-totalValueNode.addEventListener("transitionend", ()=>{
-  totalValueNode.classList.remove("pulse");
-});
 
 const modValueNode = document.getElementById("mod-value");
 function updateModifierReadout() {
